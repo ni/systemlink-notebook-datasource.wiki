@@ -12,23 +12,28 @@ A Grafana plugin for SystemLink Enterprise, used for executing Jupyter notebooks
    yarn install
    ```
 
-2. Build plugin in development mode or run in watch mode
+2. Build the plugin
+    - Development mode
 
-   ```bash
-   yarn dev
-   ```
+    ```bash
+    yarn dev
+    ```
 
-   or
+    - Watch mode
 
-   ```bash
-   yarn watch
-   ```
+    ```bash
+    yarn watch
+    ```
 
-3. Build plugin in production mode
+    - Production mode
 
-   ```bash
-   yarn build
-   ```
+    ```bash
+    yarn build
+    ```
+
+3. The build artifacts will be output to a `/dist` folder. You need to either copy or symlink this folder to your Grafana plugins folder (`C:\Program Files\GrafanaLabs\grafana\data\plugins` by default).
+
+4. Ensure the [allow_loading_unsigned_plugins](https://grafana.com/docs/grafana/latest/administration/configuration/#allow_loading_unsigned_plugins) configuration is set in your Grafana configuration file, and then start the Grafana service. Any changes to the configuration file will require restarting the Grafana service to be pulled in.
 
 ## Connecting to enterprise-dev for local development
 
@@ -42,6 +47,9 @@ The NbParsingService does not have an ingress defined, so you must use port forw
    }
 ]
 ```
+
+Note: Any changes to the plugin.json file will require restarting the Grafana service to be pulled in.
+
 ## Learn more
 
 - [Build a data source plugin tutorial](https://grafana.com/tutorials/build-a-data-source-plugin)
